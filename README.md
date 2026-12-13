@@ -52,16 +52,20 @@ npm run build
 npm run start:prod
 ```
 
-### Despliegue en Render
+### Despliegue en la web (Railway)
 
-El repositorio incluye [`render.yaml`](render.yaml), así que se despliega con un clic como *Web Service* gratuito:
+El servidor está desplegado en **Railway** a partir de la rama `main`. La configuración está en [`railway.json`](railway.json):
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Sebasarmas19/catalogo-muestras-api)
+- **Build:** `npm run build` (Railway instala las dependencias con `npm ci`).
+- **Arranque:** `npm run start:prod`.
+- **Health check:** `/`.
+- **Node:** versión 24 (archivo [`.node-version`](.node-version)).
 
-- Compila con `npm ci --include=dev && npm run build` y arranca con `npm run start:prod`.
-- Render asigna el `PORT` automáticamente.
-- Cada push a `main` vuelve a desplegar.
-- En el plan gratuito el servicio se duerme tras unos 15 minutos sin uso: la primera visita tarda unos segundos en despertarlo y los datos en memoria vuelven a las 3 muestras de ejemplo.
+Railway asigna el `PORT` automáticamente y vuelve a desplegar con cada push a `main`.
+
+Para desplegarlo en otra cuenta: en Railway elige **New → GitHub Repository**, selecciona este repo y, en *Settings → Networking*, usa **Generate Domain**.
+
+> El repo también incluye [`render.yaml`](render.yaml) por si se prefiere Render (su plan gratuito pide registrar una tarjeta).
 
 ### Variables de entorno
 
