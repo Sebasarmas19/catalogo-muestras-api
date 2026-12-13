@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo de Muestras Planetarias</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div>
+        <p class="sobretitulo">Base científica de exploración</p>
+        <h1>Catálogo de muestras</h1>
+      </div>
+      <nav class="enlaces">
+        <a href="/api/muestras" target="_blank" rel="noopener">API REST</a>
+        <a href="/graphql" target="_blank" rel="noopener">GraphiQL</a>
+      </nav>
+    </header>
+
+    <main class="contenido">
+      <section class="panel" aria-labelledby="titulo-lista">
+        <div class="panel-cabecera">
+          <h2 id="titulo-lista">Muestras <span id="contador" class="contador"></span></h2>
+        </div>
+
+        <form id="filtros" class="filtros" role="search">
+          <input type="search" name="texto" placeholder="Buscar en título o descripción" aria-label="Buscar" />
+          <select name="estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+          <select name="sector" aria-label="Filtrar por sector"><option value="">Todos los sectores</option></select>
+          <select name="propiedad" aria-label="Filtrar por propiedad"><option value="">Todas las propiedades</option></select>
+          <button type="reset" class="boton secundario">Limpiar</button>
+        </form>
+
+        <p id="mensaje-lista" class="mensaje" role="status"></p>
+        <ul id="lista" class="lista"></ul>
+      </section>
+
+      <aside class="lateral">
+        <section class="panel" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Registrar muestra</h2>
+          <form id="formulario" class="formulario" novalidate>
+            <input type="hidden" name="id" />
+            <label>Título
+              <input name="titulo" required maxlength="120" />
+            </label>
+            <label>Descripción
+              <textarea name="descripcion" required maxlength="2000" rows="3"></textarea>
+            </label>
+            <div class="fila">
+              <label>Estado
+                <select name="estado"></select>
+              </label>
+              <label>Sector
+                <select name="sector" required></select>
+              </label>
+            </div>
+            <label>Fecha de recolección
+              <input type="datetime-local" name="fechaRecoleccion" required />
+            </label>
+            <fieldset>
+              <legend>Propiedades detectadas</legend>
+              <div id="propiedades" class="casillas"></div>
+            </fieldset>
+            <ul id="errores" class="errores" role="alert"></ul>
+            <div class="acciones">
+              <button type="submit" class="boton" id="boton-guardar">Registrar</button>
+              <button type="button" class="boton secundario" id="boton-cancelar" hidden>Cancelar edición</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-graphql">
+          <h2 id="titulo-graphql">Probar GraphQL</h2>
+          <form id="graphql" class="formulario">
+            <textarea name="consulta" rows="7" spellcheck="false" aria-label="Consulta GraphQL">{
+  muestras(filtro: { estado: Quarantined }) {
+    id
+    titulo
+    sector
+    propiedades
+  }
+}</textarea>
+            <div class="acciones">
+              <button type="submit" class="boton">Ejecutar</button>
+            </div>
+            <pre id="resultado-graphql" class="resultado" aria-live="polite"></pre>
+          </form>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
