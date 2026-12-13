@@ -1,6 +1,6 @@
 {
   "name": "catalogo-muestras-api",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "API REST + GraphQL en NestJS para catalogar muestras geológicas y anomalías biológicas (Taller 3 - Tópicos Especiales de Programación, UCAB)",
   "author": "",
   "private": true,
