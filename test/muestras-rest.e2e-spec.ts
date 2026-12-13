@@ -69,7 +69,11 @@ describe('API REST /api/muestras (e2e)', () => {
       .expect(400);
     expect(res.body.ok).toBe(false);
     expect(res.body.message).toEqual(
-      expect.arrayContaining([expect.stringContaining('estado'), expect.stringContaining('sector')]),
+      expect.arrayContaining([
+        expect.stringContaining('El estado debe ser'),
+        expect.stringContaining('El sector debe ser'),
+        'property extra should not exist',
+      ]),
     );
   });
 
