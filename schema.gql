@@ -1,0 +1,96 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""Campos a modificar de una muestra"""
+input ActualizarMuestraInput {
+  descripcion: String
+  estado: EstadoMuestra
+  fechaRecoleccion: DateTime
+  propiedades: [PropiedadMuestra!] = []
+  sector: SectorExploracion
+  titulo: String
+}
+
+"""Datos para registrar una muestra"""
+input CrearMuestraInput {
+  descripcion: String!
+  estado: EstadoMuestra
+  fechaRecoleccion: DateTime!
+  propiedades: [PropiedadMuestra!]! = []
+  sector: SectorExploracion!
+  titulo: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""Estado actual de la muestra"""
+enum EstadoMuestra {
+  Cataloged
+  Decommissioned
+  Quarantined
+  Scanning
+}
+
+"""Filtros para listar muestras"""
+input FiltroMuestrasInput {
+  estado: EstadoMuestra
+  propiedad: PropiedadMuestra
+  sector: SectorExploracion
+  texto: String
+}
+
+"""Muestra geológica o anomalía biológica"""
+type Muestra {
+  actualizadoEn: DateTime!
+  creadoEn: DateTime!
+  descripcion: String!
+  estado: EstadoMuestra!
+  fechaRecoleccion: DateTime!
+  id: ID!
+  propiedades: [PropiedadMuestra!]!
+  sector: SectorExploracion!
+  titulo: String!
+}
+
+type Mutation {
+  """Modifica los campos enviados de una muestra"""
+  actualizarMuestra(datos: ActualizarMuestraInput!, id: ID!): Muestra!
+
+  """Registra una muestra nueva"""
+  crearMuestra(datos: CrearMuestraInput!): Muestra!
+
+  """Elimina una muestra y la devuelve"""
+  eliminarMuestra(id: ID!): Muestra!
+}
+
+"""Propiedad detectada en la muestra"""
+enum PropiedadMuestra {
+  Crystalline
+  Organic
+  Radioactive
+  Volatile
+}
+
+type Query {
+  """Obtiene una muestra por su id"""
+  muestra(id: ID!): Muestra!
+
+  """Lista las muestras, con filtros opcionales"""
+  muestras(filtro: FiltroMuestrasInput): [Muestra!]!
+}
+
+"""Sector o bioma de exploración"""
+enum SectorExploracion {
+  """Cráter Norte"""
+  CRATER_NORTE
+
+  """Subsuelo Alpha"""
+  SUBSUELO_ALPHA
+
+  """Zona Abisal"""
+  ZONA_ABISAL
+}
