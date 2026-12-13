@@ -27,6 +27,7 @@ import { MuestrasModule } from './muestras/muestras.module.js';
       autoSchemaFile: join(process.cwd(), 'schema.gql'),
       sortSchema: true,
       graphiql: true,
+      includeStacktraceInErrorResponses: false,
     }),
     MuestrasModule,
   ],
