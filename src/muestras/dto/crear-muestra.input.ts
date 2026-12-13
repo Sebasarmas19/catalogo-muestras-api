@@ -33,7 +33,9 @@ export class CrearMuestraInput {
   @Field()
   @IsString({ message: 'La descripción debe ser texto' })
   @IsNotEmpty({ message: 'La descripción es obligatoria' })
-  @MaxLength(2000, { message: 'La descripción admite como máximo 2000 caracteres' })
+  @MaxLength(2000, {
+    message: 'La descripción admite como máximo 2000 caracteres',
+  })
   descripcion: string;
 
   /** Estado inicial. Si no se envía, la muestra entra en cuarentena. */
@@ -58,7 +60,9 @@ export class CrearMuestraInput {
   /** Fecha de recolección; no puede estar en el futuro. */
   @Field()
   @Type(() => Date)
-  @IsDate({ message: 'La fecha de recolección debe ser una fecha válida (ISO 8601)' })
+  @IsDate({
+    message: 'La fecha de recolección debe ser una fecha válida (ISO 8601)',
+  })
   @MaxDate(() => new Date(), {
     message: 'La fecha de recolección no puede estar en el futuro',
   })

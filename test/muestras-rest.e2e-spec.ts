@@ -16,7 +16,9 @@ describe('API REST /api/muestras (e2e)', () => {
   };
 
   beforeEach(async () => {
-    const modulo = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const modulo = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
     app = modulo.createNestApplication({ logger: false });
     await app.init();
   });
@@ -26,7 +28,9 @@ describe('API REST /api/muestras (e2e)', () => {
   });
 
   it('lista las muestras de ejemplo con el formato estándar', async () => {
-    const res = await request(app.getHttpServer()).get('/api/muestras').expect(200);
+    const res = await request(app.getHttpServer())
+      .get('/api/muestras')
+      .expect(200);
     expect(res.body.ok).toBe(true);
     expect(res.body.data).toHaveLength(3);
     expect(res.headers['x-request-id']).toBeDefined();
@@ -35,7 +39,10 @@ describe('API REST /api/muestras (e2e)', () => {
   it('hace el ciclo completo: crear, consultar, editar y eliminar', async () => {
     const servidor = app.getHttpServer();
 
-    const creada = await request(servidor).post('/api/muestras').send(nueva).expect(201);
+    const creada = await request(servidor)
+      .post('/api/muestras')
+      .send(nueva)
+      .expect(201);
     const id: string = creada.body.data.id;
     expect(creada.body.data.estado).toBe('Quarantined');
 
@@ -59,7 +66,11 @@ describe('API REST /api/muestras (e2e)', () => {
     const res = await request(app.getHttpServer())
       .get('/api/muestras?sector=ZONA_ABISAL')
       .expect(200);
-    expect(res.body.data.every((m: { sector: string }) => m.sector === 'ZONA_ABISAL')).toBe(true);
+    expect(
+      res.body.data.every(
+        (m: { sector: string }) => m.sector === 'ZONA_ABISAL',
+      ),
+    ).toBe(true);
   });
 
   it('rechaza datos inválidos con 400 y la lista de errores', async () => {

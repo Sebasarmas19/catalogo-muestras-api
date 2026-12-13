@@ -1,4 +1,9 @@
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common';
 import { map, Observable } from 'rxjs';
 
 /** Forma de toda respuesta exitosa de la API REST. */
@@ -17,11 +22,23 @@ export interface RespuestaEstandar<T> {
  * GraphQL ya tiene su propio formato `{ data, errors }`.
  */
 @Injectable()
-export class RespuestaEstandarInterceptor<T> implements NestInterceptor<T, RespuestaEstandar<T>> {
+export class RespuestaEstandarInterceptor<T> implements NestInterceptor<
+  T,
+  RespuestaEstandar<T>
+> {
   /** @inheritdoc */
-  intercept(_context: ExecutionContext, next: CallHandler<T>): Observable<RespuestaEstandar<T>> {
-    return next.handle().pipe(
-      map((data) => ({ ok: true as const, data, timestamp: new Date().toISOString() })),
-    );
+  intercept(
+    _context: ExecutionContext,
+    next: CallHandler<T>,
+  ): Observable<RespuestaEstandar<T>> {
+    return next
+      .handle()
+      .pipe(
+        map((data) => ({
+          ok: true as const,
+          data,
+          timestamp: new Date().toISOString(),
+        })),
+      );
   }
 }

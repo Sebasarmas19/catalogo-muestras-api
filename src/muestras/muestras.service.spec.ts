@@ -49,8 +49,12 @@ describe('MuestrasService', () => {
       sector: SectorExploracion.CRATER_NORTE,
     });
 
-    expect(servicio.listar({ sector: SectorExploracion.CRATER_NORTE })).toHaveLength(1);
-    expect(servicio.listar({ propiedad: PropiedadMuestra.Organic })).toHaveLength(1);
+    expect(
+      servicio.listar({ sector: SectorExploracion.CRATER_NORTE }),
+    ).toHaveLength(1);
+    expect(
+      servicio.listar({ propiedad: PropiedadMuestra.Organic }),
+    ).toHaveLength(1);
     expect(servicio.listar({ estado: EstadoMuestra.Cataloged })[0].titulo).toBe(
       'Cristal de cuarzo',
     );
@@ -79,7 +83,9 @@ describe('MuestrasService', () => {
   });
 
   it('lanza NotFoundException al editar o eliminar un id inexistente', () => {
-    expect(() => servicio.actualizar('no-existe', { titulo: 'x' })).toThrow(NotFoundException);
+    expect(() => servicio.actualizar('no-existe', { titulo: 'x' })).toThrow(
+      NotFoundException,
+    );
     expect(() => servicio.eliminar('no-existe')).toThrow(NotFoundException);
   });
 

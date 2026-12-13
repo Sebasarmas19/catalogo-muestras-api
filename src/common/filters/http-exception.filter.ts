@@ -42,7 +42,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const respuesta = http.getResponse<Response>();
 
     const statusCode =
-      excepcion instanceof HttpException ? excepcion.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+      excepcion instanceof HttpException
+        ? excepcion.getStatus()
+        : HttpStatus.INTERNAL_SERVER_ERROR;
     const { error, message } = this.extraerDetalle(excepcion, statusCode);
 
     if (statusCode >= 500) {
@@ -51,7 +53,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
         excepcion instanceof Error ? excepcion.stack : undefined,
       );
     } else {
-      this.logger.warn(`${peticion.method} ${peticion.originalUrl}: ${String(message)}`);
+      this.logger.warn(
+        `${peticion.method} ${peticion.originalUrl}: ${String(message)}`,
+      );
     }
 
     const cuerpo: RespuestaError = {
@@ -77,13 +81,16 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const statusCode = excepcion.getStatus();
     const { message } = this.extraerDetalle(excepcion, statusCode);
     const codigo = String(HttpStatus[statusCode] ?? 'ERROR');
-    return new GraphQLError(Array.isArray(message) ? message.join('. ') : message, {
-      extensions: {
-        code: codigo,
-        statusCode,
-        ...(Array.isArray(message) ? { detalles: message } : {}),
+    return new GraphQLError(
+      Array.isArray(message) ? message.join('. ') : message,
+      {
+        extensions: {
+          code: codigo,
+          statusCode,
+          ...(Array.isArray(message) ? { detalles: message } : {}),
+        },
       },
-    });
+    );
   }
 
   /**
@@ -95,13 +102,19 @@ export class HttpExceptionFilter implements ExceptionFilter {
     statusCode: number,
   ): { error: string; message: string | string[] } {
     if (!(excepcion instanceof HttpException)) {
-      return { error: 'Internal Server Error', message: 'Error interno del servidor' };
+      return {
+        error: 'Internal Server Error',
+        message: 'Error interno del servidor',
+      };
     }
     const cuerpo = excepcion.getResponse();
     if (typeof cuerpo === 'string') {
       return { error: excepcion.name, message: cuerpo };
     }
-    const { error, message } = cuerpo as { error?: string; message?: string | string[] };
+    const { error, message } = cuerpo as {
+      error?: string;
+      message?: string | string[];
+    };
     return {
       error: error ?? HttpStatus[statusCode] ?? excepcion.name,
       message: message ?? excepcion.message,
