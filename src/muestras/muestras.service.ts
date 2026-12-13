@@ -90,7 +90,7 @@ export class MuestrasService implements OnModuleInit {
   actualizar(id: string, cambios: ActualizarMuestraInput): Muestra {
     const actual = this.obtener(id);
     const camposEnviados = Object.fromEntries(
-      Object.entries(cambios).filter(([, valor]) => valor !== undefined),
+      Object.entries(cambios).filter(([, valor]) => valor !== undefined && valor !== null),
     ) as ActualizarMuestraInput;
 
     const actualizada: Muestra = {

@@ -7,7 +7,7 @@ input ActualizarMuestraInput {
   descripcion: String
   estado: EstadoMuestra
   fechaRecoleccion: DateTime
-  propiedades: [PropiedadMuestra!] = []
+  propiedades: [PropiedadMuestra!]
   sector: SectorExploracion
   titulo: String
 }
@@ -17,7 +17,7 @@ input CrearMuestraInput {
   descripcion: String!
   estado: EstadoMuestra
   fechaRecoleccion: DateTime!
-  propiedades: [PropiedadMuestra!]! = []
+  propiedades: [PropiedadMuestra!]
   sector: SectorExploracion!
   titulo: String!
 }
