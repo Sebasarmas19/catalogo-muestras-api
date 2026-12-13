@@ -58,14 +58,17 @@ describe('MuestrasService', () => {
     expect(servicio.listar()).toHaveLength(2);
   });
 
-  it('actualiza solo los campos enviados', () => {
+  it('actualiza solo los campos enviados e ignora los nulos', () => {
     const muestra = servicio.crear(datosBase);
     const actualizada = servicio.actualizar(muestra.id, {
       estado: EstadoMuestra.Scanning,
       titulo: undefined,
+      sector: null as never,
     });
     expect(actualizada.estado).toBe(EstadoMuestra.Scanning);
     expect(actualizada.titulo).toBe(muestra.titulo);
+    expect(actualizada.sector).toBe(muestra.sector);
+    expect(actualizada.propiedades).toEqual(muestra.propiedades);
     expect(actualizada.creadoEn).toEqual(muestra.creadoEn);
   });
 

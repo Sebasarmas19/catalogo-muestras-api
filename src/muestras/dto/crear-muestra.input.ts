@@ -42,8 +42,8 @@ export class CrearMuestraInput {
   @IsEnum(EstadoMuestra)
   estado?: EstadoMuestra;
 
-  /** Propiedades detectadas, sin repetir. */
-  @Field(() => [PropiedadMuestra], { defaultValue: [] })
+  /** Propiedades detectadas, sin repetir. Si no se envía al crear, queda vacía. */
+  @Field(() => [PropiedadMuestra], { nullable: true })
   @IsOptional()
   @IsArray()
   @ArrayUnique()

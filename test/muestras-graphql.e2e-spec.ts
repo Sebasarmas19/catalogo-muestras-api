@@ -45,10 +45,14 @@ describe('API GraphQL /graphql (e2e)', () => {
     expect(creada.data.crearMuestra.estado).toBe('Quarantined');
 
     const editada = await gql(
-      `mutation ($id: ID!) { actualizarMuestra(id: $id, datos: { estado: Scanning }) { estado titulo } }`,
+      `mutation ($id: ID!) { actualizarMuestra(id: $id, datos: { estado: Scanning }) { estado titulo propiedades } }`,
       { id },
     );
-    expect(editada.data.actualizarMuestra).toEqual({ estado: 'Scanning', titulo: 'Gas verde' });
+    expect(editada.data.actualizarMuestra).toEqual({
+      estado: 'Scanning',
+      titulo: 'Gas verde',
+      propiedades: ['Volatile', 'Organic'],
+    });
 
     await gql(`mutation ($id: ID!) { eliminarMuestra(id: $id) { id } }`, { id });
     const buscada = await gql(`query ($id: ID!) { muestra(id: $id) { id } }`, { id });
