@@ -1,4 +1,10 @@
-import { CallHandler, ExecutionContext, Injectable, Logger, NestInterceptor } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  Logger,
+  NestInterceptor,
+} from '@nestjs/common';
 import { GqlContextType, GqlExecutionContext } from '@nestjs/graphql';
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
@@ -48,7 +54,10 @@ export class LoggingInterceptor implements NestInterceptor {
   }
 
   /** Registra la operación GraphQL (query o mutation) y su resultado. */
-  private registrarGraphql(context: ExecutionContext, next: CallHandler): Observable<unknown> {
+  private registrarGraphql(
+    context: ExecutionContext,
+    next: CallHandler,
+  ): Observable<unknown> {
     const info = GqlExecutionContext.create(context).getInfo<{
       parentType: { name: string };
       fieldName: string;
@@ -59,9 +68,12 @@ export class LoggingInterceptor implements NestInterceptor {
 
     return next.handle().pipe(
       tap({
-        next: () => this.loggerGraphql.log(`${operacion} -> OK (${duracion()} ms)`),
+        next: () =>
+          this.loggerGraphql.log(`${operacion} -> OK (${duracion()} ms)`),
         error: (error: Error) =>
-          this.loggerGraphql.warn(`${operacion} -> ERROR "${error.message}" (${duracion()} ms)`),
+          this.loggerGraphql.warn(
+            `${operacion} -> ERROR "${error.message}" (${duracion()} ms)`,
+          ),
       }),
     );
   }

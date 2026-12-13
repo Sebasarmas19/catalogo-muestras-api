@@ -18,7 +18,10 @@ import { FiltroMuestrasInput } from './dto/filtro-muestras.input.js';
 import { Muestra } from './entities/muestra.entity.js';
 import { EstadoMuestra } from './enums/estado-muestra.enum.js';
 import { PropiedadMuestra } from './enums/propiedad-muestra.enum.js';
-import { NOMBRE_SECTOR, SectorExploracion } from './enums/sector-exploracion.enum.js';
+import {
+  NOMBRE_SECTOR,
+  SectorExploracion,
+} from './enums/sector-exploracion.enum.js';
 import { MuestrasService } from './muestras.service.js';
 
 /** Valores válidos de cada campo enumerado, para construir formularios. */

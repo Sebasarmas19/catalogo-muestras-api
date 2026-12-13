@@ -17,14 +17,19 @@ async function bootstrap(): Promise<void> {
   }
 
   const logger = new AppLogger();
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    logger,
+  });
   app.useStaticAssets(join(import.meta.dirname, '..', 'public'));
   app.enableShutdownHooks();
 
   const puerto = Number(process.env.PORT ?? 3000);
   await app.listen(puerto);
   logger.log(`Interfaz web:  http://localhost:${puerto}`, 'Bootstrap');
-  logger.log(`API REST:      http://localhost:${puerto}/api/muestras`, 'Bootstrap');
+  logger.log(
+    `API REST:      http://localhost:${puerto}/api/muestras`,
+    'Bootstrap',
+  );
   logger.log(`API GraphQL:   http://localhost:${puerto}/graphql`, 'Bootstrap');
 }
 await bootstrap();

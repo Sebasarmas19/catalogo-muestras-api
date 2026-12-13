@@ -22,7 +22,9 @@ export class MuestrasResolver {
    * query { muestras(filtro: { sector: ZONA_ABISAL }) { id titulo estado } }
    * ```
    */
-  @Query(() => [Muestra], { description: 'Lista las muestras, con filtros opcionales' })
+  @Query(() => [Muestra], {
+    description: 'Lista las muestras, con filtros opcionales',
+  })
   muestras(
     @Args('filtro', { type: () => FiltroMuestrasInput, nullable: true })
     filtro?: FiltroMuestrasInput,
@@ -55,7 +57,9 @@ export class MuestrasResolver {
   }
 
   /** Modifica solo los campos enviados de una muestra. */
-  @Mutation(() => Muestra, { description: 'Modifica los campos enviados de una muestra' })
+  @Mutation(() => Muestra, {
+    description: 'Modifica los campos enviados de una muestra',
+  })
   @Auditar('ACTUALIZAR_MUESTRA')
   actualizarMuestra(
     @Args('id', { type: () => ID }, ParseUUIDPipe) id: string,
@@ -67,7 +71,9 @@ export class MuestrasResolver {
   /** Elimina una muestra y la devuelve. */
   @Mutation(() => Muestra, { description: 'Elimina una muestra y la devuelve' })
   @Auditar('ELIMINAR_MUESTRA')
-  eliminarMuestra(@Args('id', { type: () => ID }, ParseUUIDPipe) id: string): Muestra {
+  eliminarMuestra(
+    @Args('id', { type: () => ID }, ParseUUIDPipe) id: string,
+  ): Muestra {
     return this.muestrasService.eliminar(id);
   }
 }

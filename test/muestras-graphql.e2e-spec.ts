@@ -9,11 +9,17 @@ describe('API GraphQL /graphql (e2e)', () => {
 
   /** Envía una operación GraphQL y devuelve el cuerpo de la respuesta. */
   const gql = async (query: string, variables?: Record<string, unknown>) =>
-    (await request(app.getHttpServer()).post('/graphql').send({ query, variables }).expect(200))
-      .body;
+    (
+      await request(app.getHttpServer())
+        .post('/graphql')
+        .send({ query, variables })
+        .expect(200)
+    ).body;
 
   beforeEach(async () => {
-    const modulo = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const modulo = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
     app = modulo.createNestApplication({ logger: false });
     await app.init();
   });
@@ -23,9 +29,15 @@ describe('API GraphQL /graphql (e2e)', () => {
   });
 
   it('consulta las muestras con filtro', async () => {
-    const { data } = await gql(`{ muestras(filtro: { propiedad: Organic }) { titulo propiedades } }`);
+    const { data } = await gql(
+      `{ muestras(filtro: { propiedad: Organic }) { titulo propiedades } }`,
+    );
     expect(data.muestras.length).toBeGreaterThan(0);
-    expect(data.muestras.every((m: { propiedades: string[] }) => m.propiedades.includes('Organic'))).toBe(true);
+    expect(
+      data.muestras.every((m: { propiedades: string[] }) =>
+        m.propiedades.includes('Organic'),
+      ),
+    ).toBe(true);
   });
 
   it('hace el ciclo completo con mutaciones', async () => {
@@ -54,8 +66,12 @@ describe('API GraphQL /graphql (e2e)', () => {
       propiedades: ['Volatile', 'Organic'],
     });
 
-    await gql(`mutation ($id: ID!) { eliminarMuestra(id: $id) { id } }`, { id });
-    const buscada = await gql(`query ($id: ID!) { muestra(id: $id) { id } }`, { id });
+    await gql(`mutation ($id: ID!) { eliminarMuestra(id: $id) { id } }`, {
+      id,
+    });
+    const buscada = await gql(`query ($id: ID!) { muestra(id: $id) { id } }`, {
+      id,
+    });
     expect(buscada.errors[0].message).toContain('No existe una muestra');
     expect(buscada.errors[0].extensions.code).toBe('NOT_FOUND');
     expect(buscada.errors[0].extensions.stacktrace).toBeUndefined();
@@ -66,7 +82,9 @@ describe('API GraphQL /graphql (e2e)', () => {
       `mutation { crearMuestra(datos: { titulo: "", descripcion: "x", fechaRecoleccion: "2026-12-01T00:00:00Z", sector: ZONA_ABISAL }) { id } }`,
     );
     expect(res.errors[0].extensions.code).toBe('BAD_REQUEST');
-    expect(res.errors[0].extensions.detalles).toContain('El título es obligatorio');
+    expect(res.errors[0].extensions.detalles).toContain(
+      'El título es obligatorio',
+    );
     expect(res.data).toBeNull();
   });
 });

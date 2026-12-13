@@ -1,4 +1,10 @@
-import { CallHandler, ExecutionContext, Injectable, Logger, NestInterceptor } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  Logger,
+  NestInterceptor,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Observable, tap } from 'rxjs';
 import { ACCION_AUDITADA } from '../decorators/auditar.decorator.js';
@@ -18,7 +24,10 @@ export class AuditoriaInterceptor implements NestInterceptor {
 
   /** @inheritdoc */
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
-    const accion = this.reflector.get<string | undefined>(ACCION_AUDITADA, context.getHandler());
+    const accion = this.reflector.get<string | undefined>(
+      ACCION_AUDITADA,
+      context.getHandler(),
+    );
     if (!accion) {
       return next.handle();
     }

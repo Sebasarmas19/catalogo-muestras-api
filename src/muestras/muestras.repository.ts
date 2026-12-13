@@ -18,7 +18,9 @@ export class MuestrasRepository {
    */
   buscarTodas(): Muestra[] {
     return [...this.muestras.values()]
-      .sort((a, b) => b.fechaRecoleccion.getTime() - a.fechaRecoleccion.getTime())
+      .sort(
+        (a, b) => b.fechaRecoleccion.getTime() - a.fechaRecoleccion.getTime(),
+      )
       .map((muestra) => structuredClone(muestra));
   }
 
