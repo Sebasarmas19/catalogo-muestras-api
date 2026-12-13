@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import { GraphQLError } from 'graphql';
 
 /** Forma de toda respuesta de error de la API REST. */
 export interface RespuestaError {
@@ -23,7 +24,8 @@ export interface RespuestaError {
  *
  * - Responde siempre con la forma {@link RespuestaError}.
  * - Los errores 5xx se registran con su stack trace; los 4xx como advertencia breve.
- * - En GraphQL no interviene: devuelve la excepción para que Apollo la formatee.
+ * - En GraphQL convierte la excepción en un `GraphQLError` con un código legible
+ *   (`NOT_FOUND`, `BAD_REQUEST`...) en lugar de `INTERNAL_SERVER_ERROR`.
  */
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -32,7 +34,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
   /** @inheritdoc */
   catch(excepcion: unknown, host: ArgumentsHost): unknown {
     if (host.getType() !== 'http') {
-      return excepcion;
+      return this.aErrorGraphql(excepcion);
     }
 
     const http = host.switchToHttp();
@@ -62,6 +64,26 @@ export class HttpExceptionFilter implements ExceptionFilter {
     };
     respuesta.status(statusCode).json(cuerpo);
     return undefined;
+  }
+
+  /**
+   * Convierte una excepción HTTP de Nest en un error de GraphQL con código y detalle.
+   * Las demás excepciones se devuelven tal cual para que Apollo las trate como error interno.
+   */
+  private aErrorGraphql(excepcion: unknown): unknown {
+    if (!(excepcion instanceof HttpException)) {
+      return excepcion;
+    }
+    const statusCode = excepcion.getStatus();
+    const { message } = this.extraerDetalle(excepcion, statusCode);
+    const codigo = String(HttpStatus[statusCode] ?? 'ERROR');
+    return new GraphQLError(Array.isArray(message) ? message.join('. ') : message, {
+      extensions: {
+        code: codigo,
+        statusCode,
+        ...(Array.isArray(message) ? { detalles: message } : {}),
+      },
+    });
   }
 
   /**

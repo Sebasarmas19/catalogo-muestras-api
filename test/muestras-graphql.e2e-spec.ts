@@ -57,13 +57,16 @@ describe('API GraphQL /graphql (e2e)', () => {
     await gql(`mutation ($id: ID!) { eliminarMuestra(id: $id) { id } }`, { id });
     const buscada = await gql(`query ($id: ID!) { muestra(id: $id) { id } }`, { id });
     expect(buscada.errors[0].message).toContain('No existe una muestra');
+    expect(buscada.errors[0].extensions.code).toBe('NOT_FOUND');
+    expect(buscada.errors[0].extensions.stacktrace).toBeUndefined();
   });
 
   it('devuelve errores de validación', async () => {
     const res = await gql(
       `mutation { crearMuestra(datos: { titulo: "", descripcion: "x", fechaRecoleccion: "2026-12-01T00:00:00Z", sector: ZONA_ABISAL }) { id } }`,
     );
-    expect(res.errors).toBeDefined();
+    expect(res.errors[0].extensions.code).toBe('BAD_REQUEST');
+    expect(res.errors[0].extensions.detalles).toContain('titulo should not be empty');
     expect(res.data).toBeNull();
   });
 });
