@@ -66,7 +66,7 @@ describe('API GraphQL /graphql (e2e)', () => {
       `mutation { crearMuestra(datos: { titulo: "", descripcion: "x", fechaRecoleccion: "2026-12-01T00:00:00Z", sector: ZONA_ABISAL }) { id } }`,
     );
     expect(res.errors[0].extensions.code).toBe('BAD_REQUEST');
-    expect(res.errors[0].extensions.detalles).toContain('titulo should not be empty');
+    expect(res.errors[0].extensions.detalles).toContain('El título es obligatorio');
     expect(res.data).toBeNull();
   });
 });
