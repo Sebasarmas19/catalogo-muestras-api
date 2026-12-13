@@ -1,0 +1,30 @@
+# Dependencias (penalización de -4 pts si se suben)
+node_modules/
+
+# Variables de entorno (penalización de -4 pts si se suben)
+.env
+.env.*
+!.env.example
+
+# Compilación y cobertura
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs generados por el servidor
+logs/
+*.log
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Archivos locales de asistentes de código
+.claude/
+.agents/
