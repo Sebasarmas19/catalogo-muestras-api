@@ -1,0 +1,17 @@
+# Blueprint de Render: despliega el servidor como Web Service gratuito.
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: catalogo-muestras-api
+    runtime: node
+    plan: free
+    branch: main
+    # --include=dev: la CLI de Nest (devDependency) hace falta para compilar
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production

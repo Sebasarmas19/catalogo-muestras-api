@@ -52,6 +52,17 @@ npm run build
 npm run start:prod
 ```
 
+### Despliegue en Render
+
+El repositorio incluye [`render.yaml`](render.yaml), así que se despliega con un clic como *Web Service* gratuito:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Sebasarmas19/catalogo-muestras-api)
+
+- Compila con `npm ci --include=dev && npm run build` y arranca con `npm run start:prod`.
+- Render asigna el `PORT` automáticamente.
+- Cada push a `main` vuelve a desplegar.
+- En el plan gratuito el servicio se duerme tras unos 15 minutos sin uso: la primera visita tarda unos segundos en despertarlo y los datos en memoria vuelven a las 3 muestras de ejemplo.
+
 ### Variables de entorno
 
 | Variable | Valor por defecto | Para qué sirve |
