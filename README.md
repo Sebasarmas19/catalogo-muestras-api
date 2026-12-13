@@ -29,12 +29,6 @@ Expone:
 | Aaron Zarraga | 31.867.135 |
 | Carlos La Verde | 31.985.243 |
 
------- | ----------------- |
-| _Completar_ | _Completar_ |
-| _Completar_ | _Completar_ |
-| _Completar_ | _Completar_ |
-| _Completar_ | _Completar_ |
-
 ---
 
 ## Requisitos
