@@ -24,7 +24,3 @@ desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
-
-# Archivos locales de asistentes de código
-.claude/
-.agents/
