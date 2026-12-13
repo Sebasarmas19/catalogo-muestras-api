@@ -131,7 +131,8 @@ async function cargarMuestras() {
   }
 
   try {
-    const muestras = await api(`${API}?${parametros}`);
+    const consulta = parametros.size ? `?${parametros}` : '';
+    const muestras = await api(`${API}${consulta}`);
     lista.replaceChildren(...muestras.map(tarjeta));
     $('#contador').textContent = `(${muestras.length})`;
     mensajeLista.className = 'mensaje';

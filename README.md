@@ -322,7 +322,7 @@ Decisiones de Clean Code:
 ## Pruebas
 
 ```bash
-npm test          # 7 pruebas unitarias del servicio
+npm test          # 10 pruebas unitarias (servicio e interceptor de auditoría)
 npm run test:e2e  # 9 pruebas de punta a punta (REST y GraphQL)
 ```
 

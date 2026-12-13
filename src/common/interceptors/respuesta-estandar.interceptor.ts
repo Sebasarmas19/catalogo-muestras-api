@@ -31,14 +31,12 @@ export class RespuestaEstandarInterceptor<T> implements NestInterceptor<
     _context: ExecutionContext,
     next: CallHandler<T>,
   ): Observable<RespuestaEstandar<T>> {
-    return next
-      .handle()
-      .pipe(
-        map((data) => ({
-          ok: true as const,
-          data,
-          timestamp: new Date().toISOString(),
-        })),
-      );
+    return next.handle().pipe(
+      map((data) => ({
+        ok: true as const,
+        data,
+        timestamp: new Date().toISOString(),
+      })),
+    );
   }
 }

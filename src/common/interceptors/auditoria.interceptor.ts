@@ -35,9 +35,19 @@ export class AuditoriaInterceptor implements NestInterceptor {
     const via = context.getType() === 'http' ? 'rest' : context.getType();
     return next.handle().pipe(
       tap((resultado) => {
-        const id = (resultado as { id?: string } | undefined)?.id ?? '-';
-        this.logger.log(`${accion} id=${id} vía ${via}`);
+        this.logger.log(`${accion} id=${this.extraerId(resultado)} vía ${via}`);
       }),
     );
+  }
+
+  /**
+   * Obtiene el id del registro afectado. En REST la respuesta ya puede venir envuelta
+   * por `RespuestaEstandarInterceptor` (`{ ok, data }`), porque los interceptores del
+   * controlador se ejecutan dentro de los globales; por eso se busca también en `data`.
+   */
+  private extraerId(resultado: unknown): string {
+    const valor = resultado as
+      { id?: string; data?: { id?: string } } | undefined;
+    return valor?.id ?? valor?.data?.id ?? '-';
   }
 }
