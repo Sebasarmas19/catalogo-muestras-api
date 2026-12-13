@@ -8,6 +8,16 @@ Expone:
 - una **API GraphQL** en `/graphql` (con GraphiQL para probarla en el navegador),
 - una **interfaz web** en `/` que usa esas APIs.
 
+## 🌐 Demo en línea
+
+| Qué | URL |
+| --- | --- |
+| Interfaz web | https://catalogo-muestras-api-production.up.railway.app |
+| API REST | https://catalogo-muestras-api-production.up.railway.app/api/muestras |
+| API GraphQL + GraphiQL | https://catalogo-muestras-api-production.up.railway.app/graphql |
+
+> Los datos se guardan en memoria: al reiniciarse el servidor vuelven las 3 muestras de ejemplo.
+
 > Taller 3 — Tópicos Especiales de Programación (UCAB, NRC 15654).
 > Temas: Programación Orientada a Aspectos, GitFlow y Clean Code.
 
@@ -54,7 +64,7 @@ npm run start:prod
 
 ### Despliegue en la web (Railway)
 
-El servidor está desplegado en **Railway** a partir de la rama `main`. La configuración está en [`railway.json`](railway.json):
+El servidor está desplegado en **Railway** a partir de la rama `main`: https://catalogo-muestras-api-production.up.railway.app La configuración está en [`railway.json`](railway.json):
 
 - **Build:** `npm run build` (Railway instala las dependencias con `npm ci`).
 - **Arranque:** `npm run start:prod`.
