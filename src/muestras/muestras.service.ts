@@ -1,4 +1,9 @@
-import { Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  NotFoundException,
+  OnModuleInit,
+} from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { ActualizarMuestraInput } from './dto/actualizar-muestra.input.js';
 import { CrearMuestraInput } from './dto/crear-muestra.input.js';
@@ -22,7 +27,9 @@ export class MuestrasService implements OnModuleInit {
   /** Carga las muestras de ejemplo al iniciar el módulo. */
   onModuleInit(): void {
     MUESTRAS_INICIALES.forEach((datos) => this.crear(datos));
-    this.logger.log(`Catálogo inicializado con ${MUESTRAS_INICIALES.length} muestras de ejemplo`);
+    this.logger.log(
+      `Catálogo inicializado con ${MUESTRAS_INICIALES.length} muestras de ejemplo`,
+    );
   }
 
   /**
@@ -36,7 +43,9 @@ export class MuestrasService implements OnModuleInit {
       .buscarTodas()
       .filter((m) => !filtro.estado || m.estado === filtro.estado)
       .filter((m) => !filtro.sector || m.sector === filtro.sector)
-      .filter((m) => !filtro.propiedad || m.propiedades.includes(filtro.propiedad))
+      .filter(
+        (m) => !filtro.propiedad || m.propiedades.includes(filtro.propiedad),
+      )
       .filter(
         (m) =>
           !texto ||
@@ -89,17 +98,17 @@ export class MuestrasService implements OnModuleInit {
    */
   actualizar(id: string, cambios: ActualizarMuestraInput): Muestra {
     const actual = this.obtener(id);
-    const camposEnviados = Object.fromEntries(
-      Object.entries(cambios).filter(([, valor]) => valor !== undefined && valor !== null),
-    ) as ActualizarMuestraInput;
-
+    // `??` conserva el valor actual cuando el campo no se envía (undefined) o llega como null.
     const actualizada: Muestra = {
-      ...actual,
-      ...camposEnviados,
-      titulo: (camposEnviados.titulo ?? actual.titulo).trim(),
-      descripcion: (camposEnviados.descripcion ?? actual.descripcion).trim(),
-      propiedades: [...new Set(camposEnviados.propiedades ?? actual.propiedades)],
       id: actual.id,
+      titulo: (cambios.titulo ?? actual.titulo).trim(),
+      descripcion: (cambios.descripcion ?? actual.descripcion).trim(),
+      estado: cambios.estado ?? actual.estado,
+      propiedades: [...new Set(cambios.propiedades ?? actual.propiedades)],
+      fechaRecoleccion: cambios.fechaRecoleccion
+        ? new Date(cambios.fechaRecoleccion)
+        : actual.fechaRecoleccion,
+      sector: cambios.sector ?? actual.sector,
       creadoEn: actual.creadoEn,
       actualizadoEn: new Date(),
     };

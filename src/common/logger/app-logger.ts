@@ -23,7 +23,9 @@ export class AppLogger extends ConsoleLogger {
   ) {
     super(opciones);
     mkdirSync(directorio, { recursive: true });
-    this.archivo = createWriteStream(join(directorio, 'app.log'), { flags: 'a' });
+    this.archivo = createWriteStream(join(directorio, 'app.log'), {
+      flags: 'a',
+    });
   }
 
   /**
@@ -38,16 +40,25 @@ export class AppLogger extends ConsoleLogger {
     errorStack?: unknown,
     params?: Record<string, any>,
   ): void {
-    super.printMessages(messages, context, logLevel, writeStreamType, errorStack, params);
+    super.printMessages(
+      messages,
+      context,
+      logLevel,
+      writeStreamType,
+      errorStack,
+      params,
+    );
 
     const fecha = new Date().toISOString();
     const nivel = logLevel.toUpperCase();
     const contexto = context ? ` [${context}]` : '';
     for (const mensaje of messages) {
-      this.archivo.write(`${fecha} [${nivel}]${contexto} ${this.aTexto(mensaje)}\n`);
+      this.archivo.write(
+        `${fecha} [${nivel}]${contexto} ${this.aTexto(mensaje)}\n`,
+      );
     }
     if (errorStack) {
-      this.archivo.write(`${String(errorStack)}\n`);
+      this.archivo.write(`${this.aTexto(errorStack)}\n`);
     }
   }
 
