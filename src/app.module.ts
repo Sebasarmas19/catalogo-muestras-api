@@ -27,6 +27,9 @@ import { MuestrasModule } from './muestras/muestras.module.js';
       autoSchemaFile: join(process.cwd(), 'schema.gql'),
       sortSchema: true,
       graphiql: true,
+      // Apollo desactiva la introspección cuando NODE_ENV=production; se deja activa
+      // para que GraphiQL pueda mostrar el esquema también en el despliegue público.
+      introspection: true,
       includeStacktraceInErrorResponses: false,
     }),
     MuestrasModule,
