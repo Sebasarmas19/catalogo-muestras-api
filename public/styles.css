@@ -148,8 +148,8 @@ textarea { resize: vertical; }
 }
 
 .muestra h3 { margin: 0; font-size: 1rem; }
-.muestra p { margin: 0; color: var(--texto-suave); font-size: 0.92rem; }
-.muestra .meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: center; font-size: 0.85rem; color: var(--texto-suave); }
+.muestra p { grid-column: 1 / -1; margin: 0; color: var(--texto-suave); font-size: 0.92rem; }
+.muestra .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: center; font-size: 0.85rem; color: var(--texto-suave); }
 .muestra .botones { display: flex; gap: 0.4rem; align-items: start; }
 
 .estado {
